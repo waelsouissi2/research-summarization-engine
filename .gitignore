@@ -1,0 +1,7 @@
+.venv/
+env_ch04/
+.env
+__pycache__/
+*.pyc
+.vscode/
+*.log
