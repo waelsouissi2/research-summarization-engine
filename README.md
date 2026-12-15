@@ -2,7 +2,7 @@
 
 An automated multi-step **AI Research Summarization Engine** that takes a natural-language question, selects a domain-specific research persona, rewrites the query into multiple targeted web searches, scrapes and summarizes the resulting web pages in parallel, and synthesizes a structured, citation-backed **APA Markdown report**.
 
-Built in two incremental stages—**v1 (Sequential Pipeline)** and **v2 (Modular LCEL with 2-Level Parallelization)**—powered by **Google Gemini** (`gemini-3.8-flash`).
+Built in three incremental stages—**v1 (Sequential Pipeline)**, **v2 (Modular LCEL with 2-Level Parallelization)**, and **v3 (Stateful Agentic Workflow with LangGraph)**—powered by **Google Gemini** (`gemini-3.8-flash`).
 
 ---
 
@@ -44,6 +44,11 @@ Reimplemented using **LangChain Expression Language (LCEL)** and the `Runnable` 
      - Level 2: `search_result_text_and_summary_chain.map()` scrapes and summarizes all URLs per query concurrently.
    - Joins all summaries and synthesizes the final APA-formatted Markdown report.
 
+#### `v3.0` — Stateful Agentic Workflow (`langgraph_research_engine.py`)
+Upgrades the rigid LCEL DAG into a **LangGraph `StateGraph`** with explicit typed state (`ResearchState`) and a self-correcting quality loop:
+- **6 Discrete Nodes:** `select_assistant` → `generate_search_queries` → `perform_web_searches` → `summarize_search_results` → `evaluate_search_relevance` → `write_research_report`.
+- **Conditional Edge (`route_based_on_relevance`):** Evaluates whether ≥ 50% of the scraped summaries are relevant. If not, it loops back to `generate_search_queries` (capped at 3 iterations) to refine the search before writing the final report.
+
 ---
 
 ## Quick Start
@@ -65,6 +70,9 @@ python research_engine_seq.py "What can I see and do in the Spanish town of Asto
 
 # 5. Run v2 (LCEL Parallel)
 python chain_try_5_1.py "What can I see and do in the Spanish town of Astorga?"
+
+# 6. Run v3 (LangGraph Agentic Workflow)
+python langgraph_research_engine.py "What can you tell me about Astorga's Roman spas?"
 ```
 
 ## Documentation

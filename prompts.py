@@ -113,3 +113,26 @@ Please do your best, this is very important to my career."""
 RESEARCH_REPORT_PROMPT_TEMPLATE = PromptTemplate.from_template(
     template=RESEARCH_REPORT_INSTRUCTIONS
 )
+
+RELEVANCE_EVALUATION_INSTRUCTIONS = """
+You are a strict research quality evaluator.
+User Question: "{user_question}"
+
+Below are the summaries collected from web search results:
+--------
+{summaries_text}
+--------
+
+Evaluate how many of the individual source summaries are genuinely relevant and useful for answering the User Question.
+Return ONLY valid JSON with no extra text in this exact format:
+{{
+    "relevant_count": <integer>,
+    "total_count": <integer>,
+    "relevance_ratio": <float between 0.0 and 1.0>,
+    "reasoning": "<short 1-2 sentence explanation>"
+}}
+"""
+
+RELEVANCE_EVALUATION_PROMPT_TEMPLATE = PromptTemplate.from_template(
+    template=RELEVANCE_EVALUATION_INSTRUCTIONS
+)
